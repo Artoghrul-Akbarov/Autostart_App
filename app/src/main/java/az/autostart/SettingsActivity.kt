@@ -64,10 +64,10 @@ class SettingsActivity : Activity() {
         val version = packageManager.getPackageInfo(packageName, 0).versionName
         box.addView(TextView(this).apply {
             text = "AutoStart $version\n\n" + t(
-                "Seçdiyiniz tətbiqi cihaz açılanda işə salır. Tətbiqdən çıxsanız, təxminən ${Ui.duration(this, Ui.delay(this))} sonra yenidən açır. Dayandırmaq üçün əsas ekranda DAYANDIR düyməsini basın.",
-                "Запускает выбранное приложение при включении устройства. Если выйти из него, снова открывает примерно через ${Ui.duration(this, Ui.delay(this))}. Для остановки нажмите СТОП на главном экране.",
-                "Starts the app you choose when the device boots. If you leave it, it is reopened after about ${Ui.duration(this, Ui.delay(this))}. To stop, tap STOP on the main screen.",
-                "Seçtiğiniz uygulamayı cihaz açılınca başlatır. Uygulamadan çıkarsanız yaklaşık ${Ui.duration(this, Ui.delay(this))} sonra yeniden açar. Durdurmak için ana ekranda DURDUR düğmesine basın.")
+                "Seçdiyiniz tətbiqi cihaz açılanda işə salır. Tətbiqdən çıxsanız, təxminən ${Ui.duration(this@SettingsActivity, Ui.delay(this@SettingsActivity))} sonra yenidən açır. Dayandırmaq üçün əsas ekranda DAYANDIR düyməsini basın.",
+                "Запускает выбранное приложение при включении устройства. Если выйти из него, снова открывает примерно через ${Ui.duration(this@SettingsActivity, Ui.delay(this@SettingsActivity))}. Для остановки нажмите СТОП на главном экране.",
+                "Starts the app you choose when the device boots. If you leave it, it is reopened after about ${Ui.duration(this@SettingsActivity, Ui.delay(this@SettingsActivity))}. To stop, tap STOP on the main screen.",
+                "Seçtiğiniz uygulamayı cihaz açılınca başlatır. Uygulamadan çıkarsanız yaklaşık ${Ui.duration(this@SettingsActivity, Ui.delay(this@SettingsActivity))} sonra yeniden açar. Durdurmak için ana ekranda DURDUR düğmesine basın.")
         })
         setContentView(ScrollView(this).apply { addView(box) })
     }
