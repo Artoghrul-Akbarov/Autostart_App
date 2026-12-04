@@ -45,8 +45,8 @@ class WatchService : Service() {
         val ch = NotificationChannel("w", "AutoStart", NotificationManager.IMPORTANCE_LOW)
         getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
         startForeground(1, Notification.Builder(this, "w")
-            .setContentTitle("AutoStart işləyir")
-            .setSmallIcon(android.R.drawable.ic_menu_view).build())
+            .setContentTitle(Ui.t(this, "AutoStart işləyir", "AutoStart работает", "AutoStart is running", "AutoStart çalışıyor"))
+            .setSmallIcon(R.drawable.ic_stat).build())
         lastCheck = System.currentTimeMillis() - 60000
         handler.post(task)
     }
