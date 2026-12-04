@@ -1,5 +1,7 @@
 # AutoStart
 
+**⬇ [APK: Yüklə / Скачать / Download / İndir](https://github.com/Artoghrul-Akbarov/Autostart_App/releases/latest/download/AutoStart.apk)**
+
 [Azərbaycan](#az) | [Русский](#ru) | [English](#en) | [Türkçe](#tr)
 
 <a id="az"></a>
@@ -14,8 +16,8 @@ AutoStart Android cihazında seçdiyiniz tətbiqi avtomatik açır.
 - İnterfeys dilləri: AZ, RU, EN, TR
 
 ### Quraşdırma
-1. **Actions → APK** bölməsində son uğurlu yığılmanı açın (GitHub hesabı lazımdır)
-2. **AutoStart-apk** faylını endirin, zip-i açın və `app-debug.apk` faylını quraşdırın
+1. [AutoStart.apk](https://github.com/Artoghrul-Akbarov/Autostart_App/releases/latest/download/AutoStart.apk)
+2. Yüklənən faylı quraşdırın
 3. Tətbiqdə hər iki icazəni verin
 4. Siyahıdan açılacaq tətbiqi seçin
 5. AutoStart üçün batareya optimallaşdırmasını söndürün
@@ -36,8 +38,8 @@ AutoStart автоматически открывает выбранное ва�
 - Языки интерфейса: AZ, RU, EN, TR
 
 ### Установка
-1. В разделе **Actions → APK** откройте последнюю успешную сборку (нужен аккаунт GitHub)
-2. Скачайте **AutoStart-apk**, распакуйте zip и установите `app-debug.apk`
+1. [AutoStart.apk](https://github.com/Artoghrul-Akbarov/Autostart_App/releases/latest/download/AutoStart.apk)
+2. Установите скачанный файл
 3. Дайте в приложении оба разрешения
 4. Выберите приложение из списка
 5. Отключите оптимизацию батареи для AutoStart
@@ -58,8 +60,8 @@ AutoStart automatically opens an app of your choice on an Android device.
 - Interface languages: AZ, RU, EN, TR
 
 ### Installation
-1. Under **Actions → APK**, open the latest successful run (a GitHub account is required)
-2. Download **AutoStart-apk**, unzip it and install `app-debug.apk`
+1. [AutoStart.apk](https://github.com/Artoghrul-Akbarov/Autostart_App/releases/latest/download/AutoStart.apk)
+2. Install the downloaded file
 3. Grant both permissions in the app
 4. Pick the app to open from the list
 5. Turn off battery optimisation for AutoStart
@@ -80,8 +82,8 @@ AutoStart, Android cihazda seçtiğiniz uygulamayı otomatik olarak açar.
 - Arayüz dilleri: AZ, RU, EN, TR
 
 ### Kurulum
-1. **Actions → APK** bölümünde son başarılı derlemeyi açın (GitHub hesabı gerekir)
-2. **AutoStart-apk** dosyasını indirin, zip'i açın ve `app-debug.apk` dosyasını kurun
+1. [AutoStart.apk](https://github.com/Artoghrul-Akbarov/Autostart_App/releases/latest/download/AutoStart.apk)
+2. İndirilen dosyayı kurun
 3. Uygulamada iki izni de verin
 4. Listeden açılacak uygulamayı seçin
 5. AutoStart için pil optimizasyonunu kapatın
