@@ -3,6 +3,7 @@ package az.autostart
 import android.app.Activity
 import android.app.AppOpsManager
 import android.content.Intent
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.os.Process
@@ -32,19 +33,34 @@ class MainActivity : Activity() {
         button("⚙ " + t("Ayarlar", "Настройки", "Settings", "Ayarlar")) {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-        button(t("1. Üstdə göstərmə icazəsi", "1. Разрешение поверх других окон", "1. Display over other apps", "1. Diğer uygulamaların üzerinde gösterme izni")) {
-            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
-        }
-        button(t("2. İstifadə məlumatı icazəsi", "2. Доступ к статистике использования", "2. Usage access", "2. Kullanım erişimi izni")) { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
+        val ops = getSystemService(APP_OPS_SERVICE) as AppOpsManager
+        @Suppress("DEPRECATION")
+        val usage = ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,
+            Process.myUid(), packageName) == AppOpsManager.MODE_ALLOWED
+        val overlay = Settings.canDrawOverlays(this)
+        // a granted permission is ticked and can no longer be tapped
+        fun permission(text: String, granted: Boolean, intent: Intent) =
+            box.addView(Button(this).apply {
+                this.text = if (granted) "✅ $text" else text
+                isEnabled = !granted
+                setOnClickListener { startActivity(intent) }
+            })
+        permission(t("1. Üstdə göstərmə icazəsi", "1. Разрешение поверх других окон", "1. Display over other apps", "1. Diğer uygulamaların üzerinde gösterme izni"),
+            overlay, Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+        permission(t("2. İstifadə məlumatı icazəsi", "2. Доступ к статистике использования", "2. Usage access", "2. Kullanım erişimi izni"),
+            usage, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
         button(t("DAYANDIR", "СТОП", "STOP", "DURDUR")) {
             prefs.edit().remove("target").apply()
             stopService(Intent(this, WatchService::class.java))
             recreate()
         }
-        box.addView(TextView(this).apply { text = t("Seçilmiş: ", "Выбрано: ", "Selected: ", "Seçilen: ") + (prefs.getString("target", null)?.let { p ->
+        fun selectedText() = t("Seçilmiş: ", "Выбрано: ", "Selected: ", "Seçilen: ") +
+            (prefs.getString("target", null)?.let { p ->
                 runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() }
                     .getOrDefault(p)
-            } ?: "-") })
+            } ?: "-")
+        val selected = TextView(this).apply { text = selectedText() }
+        box.addView(selected)
 
         val main = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val apps = packageManager.queryIntentActivities(main, 0)
@@ -57,6 +73,10 @@ class MainActivity : Activity() {
         list.adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, names) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val row = super.getView(position, convertView, parent) as TextView
+                val chosen = apps[position].activityInfo.packageName == prefs.getString("target", null)
+                row.text = if (chosen) "${names[position]}  ✅" else names[position]
+                row.setTypeface(null, if (chosen) Typeface.BOLD else Typeface.NORMAL)
+                row.setBackgroundColor(if (chosen) 0x334ADE80 else 0)
                 val size = (40 * dp).toInt()
                 val icon = icons[position].constantState?.newDrawable()?.mutate() ?: icons[position]
                 icon.setBounds(0, 0, size, size)
@@ -66,16 +86,13 @@ class MainActivity : Activity() {
             }
         }
         list.setOnItemClickListener { _, _, i, _ ->
-            val ops = getSystemService(APP_OPS_SERVICE) as AppOpsManager
-            @Suppress("DEPRECATION")
-            val usage = ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,
-                Process.myUid(), packageName) == AppOpsManager.MODE_ALLOWED
-            if (!Settings.canDrawOverlays(this) || !usage) {
+            if (!overlay || !usage) {
                 Toast.makeText(this, t("Əvvəlcə hər iki icazəni verin", "Сначала дайте оба разрешения", "Grant both permissions first", "Önce iki izni de verin"), Toast.LENGTH_LONG).show()
             } else {
                 prefs.edit().putString("target", apps[i].activityInfo.packageName).apply()
                 startForegroundService(Intent(this, WatchService::class.java))
-                recreate()
+                (list.adapter as ArrayAdapter<*>).notifyDataSetChanged()
+                selected.text = selectedText()
             }
         }
         box.addView(list)

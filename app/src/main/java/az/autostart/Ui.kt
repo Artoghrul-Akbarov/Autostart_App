@@ -8,6 +8,12 @@ import android.content.res.Resources
 object Ui {
     val langs = listOf("az", "ru", "en", "tr")
 
+    val delays = listOf(10, 30, 60, 120, 300, 600)
+    fun delay(c: Context) = prefs(c).getInt("delay", 60)
+    fun duration(c: Context, s: Int) =
+        if (s < 60) "$s " + t(c, "saniyə", "сек.", "seconds", "saniye")
+        else "${s / 60} " + t(c, "dəqiqə", "мин.", "min", "dakika")
+
     fun prefs(c: Context) = c.getSharedPreferences("cfg", Context.MODE_PRIVATE)
     fun langChoice(c: Context): String = prefs(c).getString("language", "system")!!
     fun themeChoice(c: Context): String = prefs(c).getString("theme", "system")!!

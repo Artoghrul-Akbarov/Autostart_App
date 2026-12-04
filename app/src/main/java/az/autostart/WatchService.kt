@@ -28,25 +28,33 @@ class WatchService : Service() {
             val t = SystemClock.elapsedRealtime()
             if (!away) { leftAt = 0L; if (current == target) first = false }
             else if (leftAt == 0L) leftAt = t
-            // at startup open at once; after the user leaves, wait 1 minute
-            if (target != null && away && (first || t - leftAt >= 60_000)) {
+            // at startup open at once; after the user leaves, wait the chosen delay
+            if (target != null && away && (first || t - leftAt >= Ui.delay(this@WatchService) * 1000L)) {
                 first = false
                 leftAt = t
                 packageManager.getLaunchIntentForPackage(target)?.let {
                     startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
             }
-            handler.postDelayed(this, 5000)
+            if (noticeLang != Ui.lang(this@WatchService)) notice()
+            handler.postDelayed(this, 2000)
         }
     }
 
-    override fun onCreate() {
-        super.onCreate()
+    private var noticeLang = ""
+
+    private fun notice() {
+        noticeLang = Ui.lang(this)
         val ch = NotificationChannel("w", "AutoStart", NotificationManager.IMPORTANCE_LOW)
         getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
         startForeground(1, Notification.Builder(this, "w")
             .setContentTitle(Ui.t(this, "AutoStart işləyir", "AutoStart работает", "AutoStart is running", "AutoStart çalışıyor"))
             .setSmallIcon(R.drawable.ic_stat).build())
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        notice()
         lastCheck = System.currentTimeMillis() - 60000
         handler.post(task)
     }

@@ -12,7 +12,7 @@ AutoStart Android cihazında seçdiyiniz tətbiqi avtomatik açır.
 
 ### İmkanlar
 - Cihaz yenidən yandırılanda seçilmiş tətbiqi açır
-- Tətbiqdən çıxdıqda təxminən 1 dəqiqə sonra onu yenidən açır
+- Tətbiqdən çıxdıqda seçdiyiniz vaxtdan sonra (10 saniyə – 10 dəqiqə) onu yenidən açır
 - İnterfeys dilləri: AZ, RU, EN, TR
 
 ### Quraşdırma
@@ -34,7 +34,7 @@ AutoStart автоматически открывает выбранное ва�
 
 ### Возможности
 - Открывает выбранное приложение после перезагрузки устройства
-- Если выйти из приложения, снова открывает его примерно через 1 минуту
+- Если выйти из приложения, снова открывает его через выбранное время (10 сек. – 10 мин.)
 - Языки интерфейса: AZ, RU, EN, TR
 
 ### Установка
@@ -56,7 +56,7 @@ AutoStart automatically opens an app of your choice on an Android device.
 
 ### Features
 - Opens the selected app after the device restarts
-- If you leave the app, reopens it after about 1 minute
+- If you leave the app, reopens it after the delay you choose (10 seconds to 10 minutes)
 - Interface languages: AZ, RU, EN, TR
 
 ### Installation
@@ -78,7 +78,7 @@ AutoStart, Android cihazda seçtiğiniz uygulamayı otomatik olarak açar.
 
 ### Özellikler
 - Cihaz yeniden başlatıldığında seçilen uygulamayı açar
-- Uygulamadan çıkarsanız yaklaşık 1 dakika sonra yeniden açar
+- Uygulamadan çıkarsanız seçtiğiniz süre sonra (10 saniye – 10 dakika) yeniden açar
 - Arayüz dilleri: AZ, RU, EN, TR
 
 ### Kurulum
